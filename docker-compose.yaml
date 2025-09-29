@@ -11,10 +11,9 @@ services:
       PASSWORD: "PasswordForGithub#123" # default admin
       # VERSION: "https://example.com/win.iso" ## Use own ISO from online
       # ARGUMENTS: "-device usb-host,vendorid=0x1234,productid=0x1234" ## Enable USB
-    devices:
-      - /dev/kvm
-      - /dev/net/tun
-      # - /dev/bus/usb ## Enable USB
+    devices:          # Not needed if on windows host
+      - /dev/kvm      # Not needed if on windows host
+      - /dev/net/tun  # Not needed if on windows host
     cap_add:
       - NET_ADMIN
     ports:
