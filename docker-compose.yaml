@@ -1,0 +1,30 @@
+services:
+  windows:
+    image: dockurr/windows
+    container_name: windows
+    environment:
+      VERSION: "11"
+      DISK_SIZE: "64G"
+      RAM_SIZE: "4G"
+      CPU_CORES: "2"
+      USERNAME: "KAshLearning" # default Docker
+      PASSWORD: "PasswordForGithub#123" # default admin
+      # VERSION: "https://example.com/win.iso" ## Use own ISO from online
+      # ARGUMENTS: "-device usb-host,vendorid=0x1234,productid=0x1234" ## Enable USB
+    devices:
+      - /dev/kvm
+      - /dev/net/tun
+      # - /dev/bus/usb ## Enable USB
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - 8006:8006
+      - 3389:3389/tcp
+      - 3389:3389/udp
+    volumes:
+      - ./windows:/storage
+      - ./files:/data
+      - ./setupScript:/oem
+      # - ./win11x64.iso:/boot.iso ## Use own ISO from local
+    restart: always
+    stop_grace_period: 2m
